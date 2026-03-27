@@ -24,6 +24,16 @@ public class DataSeeder implements CommandLineRunner {
     private final NotificationRepository notificationRepository;
     private final PasswordEncoder passwordEncoder;
 
+    public DataSeeder(UserRepository userRepository, CategoryRepository categoryRepository, VehicleRepository vehicleRepository, OrderRepository orderRepository, DepositListingRepository depositListingRepository, NotificationRepository notificationRepository, PasswordEncoder passwordEncoder) {
+        this.userRepository = userRepository;
+        this.categoryRepository = categoryRepository;
+        this.vehicleRepository = vehicleRepository;
+        this.orderRepository = orderRepository;
+        this.depositListingRepository = depositListingRepository;
+        this.notificationRepository = notificationRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
+
     @Override
     public void run(String... args) {
         System.out.println("🌱 Đang nạp dữ liệu mẫu mới (Tiếng Việt)...");

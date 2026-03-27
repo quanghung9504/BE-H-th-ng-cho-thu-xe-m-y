@@ -24,6 +24,11 @@ public class GoogleAuthService {
     private final UserRepository userRepository;
     private final JwtUtil jwtUtil;
 
+    public GoogleAuthService(UserRepository userRepository, JwtUtil jwtUtil) {
+        this.userRepository = userRepository;
+        this.jwtUtil = jwtUtil;
+    }
+
     @Value("${app.google.client-id:your-google-client-id}")
     private String clientId;
 

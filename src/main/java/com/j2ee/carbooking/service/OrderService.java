@@ -27,6 +27,17 @@ public class OrderService {
     private final ReviewRepository reviewRepository;
     private final WalletService walletService;
 
+    public OrderService(OrderRepository orderRepository, VehicleRepository vehicleRepository, UserRepository userRepository, WalletTransactionRepository walletTransactionRepository, MomoService momoService, NotificationService notificationService, ReviewRepository reviewRepository, WalletService walletService) {
+        this.orderRepository = orderRepository;
+        this.vehicleRepository = vehicleRepository;
+        this.userRepository = userRepository;
+        this.walletTransactionRepository = walletTransactionRepository;
+        this.momoService = momoService;
+        this.notificationService = notificationService;
+        this.reviewRepository = reviewRepository;
+        this.walletService = walletService;
+    }
+
     // ----------------------------------------------------------------
     // CHỨC NĂNG 13+15: Đặt xe & Thanh toán (USER)
     // ----------------------------------------------------------------

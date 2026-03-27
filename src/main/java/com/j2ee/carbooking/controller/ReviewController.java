@@ -32,6 +32,13 @@ public class ReviewController {
     private final VehicleRepository vehicleRepository;
     private final UserRepository userRepository;
 
+    public ReviewController(ReviewRepository reviewRepository, OrderRepository orderRepository, VehicleRepository vehicleRepository, UserRepository userRepository) {
+        this.reviewRepository = reviewRepository;
+        this.orderRepository = orderRepository;
+        this.vehicleRepository = vehicleRepository;
+        this.userRepository = userRepository;
+    }
+
     @GetMapping("/vehicle/{vehicleId}")
     public Map<String, Object> getVehicleReviews(
             @PathVariable String vehicleId,

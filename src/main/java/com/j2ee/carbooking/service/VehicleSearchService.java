@@ -28,6 +28,11 @@ public class VehicleSearchService {
     private final MongoTemplate mongoTemplate;
     private final OrderRepository orderRepository;
 
+    public VehicleSearchService(MongoTemplate mongoTemplate, OrderRepository orderRepository) {
+        this.mongoTemplate = mongoTemplate;
+        this.orderRepository = orderRepository;
+    }
+
     public List<Vehicle> search(
             String keyword,
             String categoryId,

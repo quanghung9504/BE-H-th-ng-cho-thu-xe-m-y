@@ -20,6 +20,10 @@ public class OrderController {
 
     private final OrderService orderService;
 
+    public OrderController(OrderService orderService) {
+        this.orderService = orderService;
+    }
+
     // POST /api/orders — đặt xe (cần đăng nhập)
     @PostMapping
     public ResponseEntity<AppApiResponse<OrderResponse>> createOrder(

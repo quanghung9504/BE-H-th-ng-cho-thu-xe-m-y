@@ -16,6 +16,12 @@ public class UserService {
     private final CloudinaryService cloudinaryService;
     private final NotificationService notificationService;
 
+    public UserService(UserRepository userRepository, CloudinaryService cloudinaryService, NotificationService notificationService) {
+        this.userRepository = userRepository;
+        this.cloudinaryService = cloudinaryService;
+        this.notificationService = notificationService;
+    }
+
     // Lấy thông tin cá nhân
     public User getProfile(String userId) {
         return userRepository.findById(userId)

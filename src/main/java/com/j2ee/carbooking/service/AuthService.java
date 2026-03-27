@@ -26,6 +26,14 @@ public class AuthService {
     private final OtpTokenRepository otpTokenRepository;
     private final EmailService emailService;
 
+    public AuthService(UserRepository userRepository, PasswordEncoder passwordEncoder, JwtUtil jwtUtil, OtpTokenRepository otpTokenRepository, EmailService emailService) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+        this.jwtUtil = jwtUtil;
+        this.otpTokenRepository = otpTokenRepository;
+        this.emailService = emailService;
+    }
+
     @Value("${app.frontend-url:http://localhost:5173}")
     private String frontendUrl;
 

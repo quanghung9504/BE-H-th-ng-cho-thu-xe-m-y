@@ -24,6 +24,16 @@ public class DepositListingService {
     private final MomoService momoService;
     private final NotificationService notificationService;
 
+    public DepositListingService(DepositListingRepository depositListingRepository, OrderRepository orderRepository, VehicleRepository vehicleRepository, UserRepository userRepository, WalletTransactionRepository walletTransactionRepository, MomoService momoService, NotificationService notificationService) {
+        this.depositListingRepository = depositListingRepository;
+        this.orderRepository = orderRepository;
+        this.vehicleRepository = vehicleRepository;
+        this.userRepository = userRepository;
+        this.walletTransactionRepository = walletTransactionRepository;
+        this.momoService = momoService;
+        this.notificationService = notificationService;
+    }
+
     private static final double SELLER_RATIO = 0.6;
 
     public DepositListingResponse createListing(String userId, CreateDepositListingRequest request) {

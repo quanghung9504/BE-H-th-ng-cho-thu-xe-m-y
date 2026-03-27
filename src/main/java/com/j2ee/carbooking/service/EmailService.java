@@ -13,6 +13,10 @@ public class EmailService {
 
     private final JavaMailSender mailSender;
 
+    public EmailService(JavaMailSender mailSender) {
+        this.mailSender = mailSender;
+    }
+
     @Value("${spring.mail.username}")
     private String fromEmail;
 

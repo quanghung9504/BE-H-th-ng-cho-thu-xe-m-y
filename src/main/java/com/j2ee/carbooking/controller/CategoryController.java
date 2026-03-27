@@ -23,6 +23,12 @@ public class CategoryController {
     private final VehicleRepository vehicleRepository;
     private final CloudinaryService cloudinaryService;
 
+    public CategoryController(CategoryRepository categoryRepository, VehicleRepository vehicleRepository, CloudinaryService cloudinaryService) {
+        this.categoryRepository = categoryRepository;
+        this.vehicleRepository = vehicleRepository;
+        this.cloudinaryService = cloudinaryService;
+    }
+
     @GetMapping
     public List<Category> getAllCategories() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();

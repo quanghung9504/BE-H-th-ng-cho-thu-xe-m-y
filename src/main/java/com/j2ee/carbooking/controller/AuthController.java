@@ -20,6 +20,11 @@ public class AuthController {
     private final AuthService authService;
     private final GoogleAuthService googleAuthService;
 
+    public AuthController(AuthService authService, GoogleAuthService googleAuthService) {
+        this.authService = authService;
+        this.googleAuthService = googleAuthService;
+    }
+
     // POST /api/auth/google — Đăng nhập bằng Google
     @PostMapping("/google")
     public ResponseEntity<AppApiResponse<AuthResponse>> googleLogin(@RequestBody Map<String, String> request) {

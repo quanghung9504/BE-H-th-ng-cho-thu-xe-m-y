@@ -35,6 +35,13 @@ public class AdminVehicleController {
     private final CloudinaryService cloudinaryService;
     private final MongoTemplate mongoTemplate;
 
+    public AdminVehicleController(VehicleRepository vehicleRepository, OrderRepository orderRepository, CloudinaryService cloudinaryService, MongoTemplate mongoTemplate) {
+        this.vehicleRepository = vehicleRepository;
+        this.orderRepository = orderRepository;
+        this.cloudinaryService = cloudinaryService;
+        this.mongoTemplate = mongoTemplate;
+    }
+
     @PreAuthorize("hasRole('ADMIN')")
     @GetMapping
     public ResponseEntity<AppApiResponse<Page<Vehicle>>> getVehicles(

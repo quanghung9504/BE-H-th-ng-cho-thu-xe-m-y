@@ -28,6 +28,12 @@ public class VehicleController {
     private final VehicleSearchService vehicleSearchService;
     private final OrderRepository orderRepository;
 
+    public VehicleController(VehicleRepository vehicleRepository, VehicleSearchService vehicleSearchService, OrderRepository orderRepository) {
+        this.vehicleRepository = vehicleRepository;
+        this.vehicleSearchService = vehicleSearchService;
+        this.orderRepository = orderRepository;
+    }
+
     @GetMapping
     public List<Vehicle> getAllVehicles() {
         return vehicleRepository.findAllByStatusOrderByCreatedAtDesc(VehicleStatus.AVAILABLE);
